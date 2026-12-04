@@ -289,6 +289,11 @@ void TorrentCreatorDialog::onCreateButtonClicked()
     // get save path
     const Path lastSavePath = (m_storeLastSavePath.get(Utils::Fs::homePath()) / Path(inputPath.filename() + u".torrent"));
     Path destPath {QFileDialog::getSaveFileName(this, tr("Select where to save the new torrent"), lastSavePath.data(), tr("Torrent Files (*.torrent)"))};
+#ifdef Q_OS_MACOS
+    // on MacOS, keep this dialog in front after dismissing the QFileDialog or else it will go under the main qBittorrent window
+    this->raise();
+    this->activateWindow();
+#endif
     if (destPath.isEmpty())
         return;
     if (!destPath.isValid())
